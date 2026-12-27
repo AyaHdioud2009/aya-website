@@ -6,37 +6,59 @@
 <title>Aya Website</title>
 <style>
   body {
-    background-color: lightblue;
+    background-color: pink;
     text-align: center;
     font-family: Arial;
     padding-top: 50px;
   }
   h1 {
-    color: darkblue;
-    font-size: 40px;
+    color: darkmagenta;
+    font-size: 42px;
   }
   p {
     font-size: 22px;
+    color: darkmagenta;
   }
   button {
     background-color: white;
-    color: darkblue;
-    font-size: 22px;
-    padding: 15px 25px;
+    color: darkmagenta;
+    font-size: 24px;
+    padding: 15px 30px;
     margin: 10px;
     border: none;
-    border-radius: 20px;
+    border-radius: 25px;
+  }
+  #game {
+    display: none;
   }
 </style>
 </head>
 <body>
-  <h1>Hello, I am Aya</h1>
-  <p>Rock Paper Scissors</p>
-  <button onclick="play('rock')">Rock</button>
-  <button onclick="play('paper')">Paper</button>
-  <button onclick="play('scissors')">Scissors</button>
+
+<div id="home">
+  <h1>Hello, I'm Aya</h1>
+  <p>Welcome to my game</p>
+  <button onclick="start()">Start</button>
+</div>
+
+<div id="game">
+  <h1>Rock Paper Scissors</h1>
+  <p id="score">You: 0 - Computer: 0</p>
+  <button onclick="play('rock')">✊ Rock</button>
+  <button onclick="play('paper')">✋ Paper</button>
+  <button onclick="play('scissors')">✌️ Scissors</button>
   <p id="result">Choose one</p>
+</div>
+
 <script>
+let you = 0;
+let computerScore = 0;
+
+function start() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
+}
+
 function play(user) {
   const choices = ['rock', 'paper', 'scissors'];
   const computer = choices[Math.floor(Math.random() * 3)];
@@ -45,14 +67,19 @@ function play(user) {
     message = 'Draw';
   } else if (user === 'rock' && computer === 'scissors') {
     message = 'You win';
+    you = you + 1;
   } else if (user === 'paper' && computer === 'rock') {
     message = 'You win';
+    you = you + 1;
   } else if (user === 'scissors' && computer === 'paper') {
     message = 'You win';
+    you = you + 1;
   } else {
     message = 'Computer wins';
+    computerScore = computerScore + 1;
   }
   document.getElementById('result').textContent = 'You chose ' + user + ', computer chose ' + computer + '. ' + message;
+  document.getElementById('score').textContent = 'You: ' + you + ' - Computer: ' + computerScore;
 }
 </script>
 </body>

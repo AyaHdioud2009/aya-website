@@ -29,7 +29,7 @@
     border: none;
     border-radius: 25px;
   }
-  .start-btn {
+  .pink-btn {
     background-color: deeppink;
     color: white;
     font-size: 28px;
@@ -52,38 +52,68 @@
     from { transform: translateY(0); opacity: 1; }
     to { transform: translateY(-110vh); opacity: 0; }
   }
+  .confetti {
+    position: fixed;
+    top: -40px;
+    font-size: 32px;
+    animation: fall 3s linear infinite;
+  }
+  @keyframes fall {
+    from { transform: translateY(0) rotate(0deg); opacity: 1; }
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+  #versus {
+    font-size: 60px;
+    margin: 10px;
+  }
   #game {
     display: none;
   }
-  #again {
+  #final {
+    display: none;
+  }
+  #party {
     display: none;
   }
 </style>
 </head>
 <body>
 
-<span class="heart" style="left:10%">💗</span>
-<span class="heart" style="left:30%; animation-delay:1s">💖</span>
-<span class="heart" style="left:55%; animation-delay:2s">💗</span>
-<span class="heart" style="left:75%; animation-delay:0.5s">💖</span>
-<span class="heart" style="left:90%; animation-delay:1.5s">💗</span>
-
 <div id="home">
+  <span class="heart" style="left:10%">💗</span>
+  <span class="heart" style="left:30%; animation-delay:1s">💖</span>
+  <span class="heart" style="left:55%; animation-delay:2s">💗</span>
+  <span class="heart" style="left:75%; animation-delay:0.5s">💖</span>
+  <span class="heart" style="left:90%; animation-delay:1.5s">💗</span>
   <img class="girl" src="aab8efa3721b3c013393807acf472545.jpg">
   <h1>Hello, I'm Aya</h1>
   <p>Welcome to my game</p>
-  <button class="start-btn" onclick="start()">Start</button>
+  <button class="pink-btn" onclick="start()">Start</button>
 </div>
 
 <div id="game">
   <h1>Rock Paper Scissors</h1>
   <p id="score">You: 0 - Computer: 0</p>
   <p id="round">Round: 0 / 5</p>
+  <p id="versus">❓ VS ❓</p>
   <button onclick="play('rock')">✊ Rock</button>
   <button onclick="play('paper')">✋ Paper</button>
   <button onclick="play('scissors')">✌️ Scissors</button>
   <p id="result">Choose one</p>
-  <button id="again" onclick="restart()">Play again</button>
+</div>
+
+<div id="final">
+  <div id="party">
+    <span class="confetti" style="left:10%">🎉</span>
+    <span class="confetti" style="left:30%; animation-delay:0.5s">✨</span>
+    <span class="confetti" style="left:55%; animation-delay:1s">🎊</span>
+    <span class="confetti" style="left:75%; animation-delay:0.2s">⭐</span>
+    <span class="confetti" style="left:90%; animation-delay:0.8s">🎉</span>
+  </div>
+  <img class="girl" src="aab8efa3721b3c013393807acf472545.jpg">
+  <h1 id="winner">You win the game</h1>
+  <p id="final-score">You: 0 - Computer: 0</p>
+  <button class="pink-btn" onclick="restart()">Play again</button>
 </div>
 
 <script>
@@ -94,6 +124,16 @@ let rounds = 0;
 function start() {
   document.getElementById('home').style.display = 'none';
   document.getElementById('game').style.display = 'block';
+}
+
+function emoji(choice) {
+  if (choice === 'rock') {
+    return '✊';
+  } else if (choice === 'paper') {
+    return '✋';
+  } else {
+    return '✌️';
+  }
 }
 
 function play(user) {
@@ -119,20 +159,27 @@ function play(user) {
     message = 'Computer wins';
     computerScore = computerScore + 1;
   }
-  document.getElementById('result').textContent = 'You chose ' + user + ', computer chose ' + computer + '. ' + message;
+  document.getElementById('versus').textContent = emoji(user) + ' VS ' + emoji(computer);
+  document.getElementById('result').textContent = message;
   document.getElementById('score').textContent = 'You: ' + you + ' - Computer: ' + computerScore;
   document.getElementById('round').textContent = 'Round: ' + rounds + ' / 5';
+
   if (rounds === 5) {
     let final = '';
     if (you > computerScore) {
-      final = 'You win the game';
+      final = 'You win the game 🎉';
+      document.getElementById('party').style.display = 'block';
     } else if (computerScore > you) {
-      final = 'Computer wins the game';
+      final = 'Computer wins the game 😢';
+      document.getElementById('party').style.display = 'none';
     } else {
       final = 'Draw game';
+      document.getElementById('party').style.display = 'none';
     }
-    document.getElementById('result').textContent = final;
-    document.getElementById('again').style.display = 'inline-block';
+    document.getElementById('winner').textContent = final;
+    document.getElementById('final-score').textContent = 'You: ' + you + ' - Computer: ' + computerScore;
+    document.getElementById('game').style.display = 'none';
+    document.getElementById('final').style.display = 'block';
   }
 }
 
@@ -142,8 +189,10 @@ function restart() {
   rounds = 0;
   document.getElementById('score').textContent = 'You: 0 - Computer: 0';
   document.getElementById('round').textContent = 'Round: 0 / 5';
+  document.getElementById('versus').textContent = '❓ VS ❓';
   document.getElementById('result').textContent = 'Choose one';
-  document.getElementById('again').style.display = 'none';
+  document.getElementById('final').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
 }
 </script>
 </body>

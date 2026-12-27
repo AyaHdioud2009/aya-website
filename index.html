@@ -9,7 +9,8 @@
     background-color: pink;
     text-align: center;
     font-family: Arial;
-    padding-top: 50px;
+    padding-top: 30px;
+    overflow-x: hidden;
   }
   h1 {
     color: darkmagenta;
@@ -28,31 +29,67 @@
     border: none;
     border-radius: 25px;
   }
+  .start-btn {
+    background-color: deeppink;
+    color: white;
+    font-size: 28px;
+    padding: 18px 45px;
+  }
+  .girl {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+  }
+  .heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 30px;
+    animation: rise 4s linear infinite;
+  }
+  @keyframes rise {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
   #game {
+    display: none;
+  }
+  #again {
     display: none;
   }
 </style>
 </head>
 <body>
 
+<span class="heart" style="left:10%">💗</span>
+<span class="heart" style="left:30%; animation-delay:1s">💖</span>
+<span class="heart" style="left:55%; animation-delay:2s">💗</span>
+<span class="heart" style="left:75%; animation-delay:0.5s">💖</span>
+<span class="heart" style="left:90%; animation-delay:1.5s">💗</span>
+
 <div id="home">
+  <img class="girl" src="aab8efa3721b3c013393807acf472545.jpg">
   <h1>Hello, I'm Aya</h1>
   <p>Welcome to my game</p>
-  <button onclick="start()">Start</button>
+  <button class="start-btn" onclick="start()">Start</button>
 </div>
 
 <div id="game">
   <h1>Rock Paper Scissors</h1>
   <p id="score">You: 0 - Computer: 0</p>
+  <p id="round">Round: 0 / 5</p>
   <button onclick="play('rock')">✊ Rock</button>
   <button onclick="play('paper')">✋ Paper</button>
   <button onclick="play('scissors')">✌️ Scissors</button>
   <p id="result">Choose one</p>
+  <button id="again" onclick="restart()">Play again</button>
 </div>
-<img src="aab8efa3721b3c013393807acf472545.jpg" width="250">
+
 <script>
 let you = 0;
 let computerScore = 0;
+let rounds = 0;
 
 function start() {
   document.getElementById('home').style.display = 'none';
@@ -60,6 +97,10 @@ function start() {
 }
 
 function play(user) {
+  if (rounds >= 5) {
+    return;
+  }
+  rounds = rounds + 1;
   const choices = ['rock', 'paper', 'scissors'];
   const computer = choices[Math.floor(Math.random() * 3)];
   let message = '';
@@ -80,6 +121,29 @@ function play(user) {
   }
   document.getElementById('result').textContent = 'You chose ' + user + ', computer chose ' + computer + '. ' + message;
   document.getElementById('score').textContent = 'You: ' + you + ' - Computer: ' + computerScore;
+  document.getElementById('round').textContent = 'Round: ' + rounds + ' / 5';
+  if (rounds === 5) {
+    let final = '';
+    if (you > computerScore) {
+      final = 'You win the game';
+    } else if (computerScore > you) {
+      final = 'Computer wins the game';
+    } else {
+      final = 'Draw game';
+    }
+    document.getElementById('result').textContent = final;
+    document.getElementById('again').style.display = 'inline-block';
+  }
+}
+
+function restart() {
+  you = 0;
+  computerScore = 0;
+  rounds = 0;
+  document.getElementById('score').textContent = 'You: 0 - Computer: 0';
+  document.getElementById('round').textContent = 'Round: 0 / 5';
+  document.getElementById('result').textContent = 'Choose one';
+  document.getElementById('again').style.display = 'none';
 }
 </script>
 </body>
